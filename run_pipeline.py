@@ -16,6 +16,7 @@ Usage:
 """
 
 import os
+import re
 import sys
 import argparse
 import time
@@ -76,8 +77,29 @@ def stage_summarize():
     print("=" * 60)
 
     from src.summarize import summarize_all_bills
-    summarize_all_bills(CHUNKS_DIR, SUMMARIES_DIR, rate_delay=4.0)
-    print(f"\n  Done! Summaries saved to {SUMMARIES_DIR}")
+    out_dir = summaries_dir()
+    summarize_all_bills(CHUNKS_DIR, out_dir, rate_delay=4.0)
+    print(f"\n  Done! Summaries saved to {out_dir}")
+
+
+def summaries_dir():
+    """Where stage 4 writes summaries.
+
+    - SUMMARIES_DIR in .env wins if set.
+    - Groq (default):  data/summaries/
+    - Ollama (local):  data/summaries_local/<model>/  — kept separate so the
+      existing Groq summaries are not overwritten (and not skipped as "done"),
+      and different local models can be compared side by side.
+    """
+    from src.llm import BACKEND, MODEL  # also loads .env
+
+    override = os.getenv("SUMMARIES_DIR", "").strip()
+    if override:
+        return override if os.path.isabs(override) else os.path.join(BASE_DIR, override)
+    if BACKEND == "ollama":
+        slug = re.sub(r"[^A-Za-z0-9._-]+", "-", MODEL).strip("-")
+        return os.path.join(BASE_DIR, "data", "summaries_local", slug)
+    return SUMMARIES_DIR
 
 
 def main():

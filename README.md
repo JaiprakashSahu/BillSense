@@ -30,7 +30,7 @@ PDF Bill → PyMuPDF Extraction → Section-Aware Chunking
 
 | Component | Choice |
 |---|---|
-| LLM | Groq (Qwen 3.8 27B) — free tier |
+| LLM | Groq (Qwen 3.8 27B) — free tier, or local via Ollama (Qwen3 8B) |
 | Embeddings | sentence-transformers (all-MiniLM-L6-v2) — local |
 | Vector DB | Chroma (local) |
 | Backend | FastAPI |
@@ -55,6 +55,42 @@ make pipeline
 make dev
 # Open http://localhost:3000
 ```
+
+## Local LLM (Ollama) — no API key
+
+Summarization (and Q&A) can run on a local model instead of the Groq API.
+Everything goes through `src/llm.py`; switch with one line in `.env`.
+
+1. Install Ollama (or download it from https://ollama.com):
+   ```bash
+   brew install ollama
+   ```
+2. Start the server and leave this terminal open (skip if the Ollama app or `brew services` is already running it):
+   ```bash
+   OLLAMA_FLASH_ATTENTION=1 OLLAMA_KV_CACHE_TYPE=q8_0 ollama serve
+   ```
+3. In a second terminal, download the model (~5 GB; `llama3.1:8b` is a good second model to compare):
+   ```bash
+   ollama pull qwen3:8b
+   ```
+4. Add to `.env` (`LLM_MODEL` is optional; `qwen3:8b` is the default):
+   ```
+   LLM_BACKEND=ollama
+   LLM_MODEL=qwen3:8b
+   ```
+5. Run summarization; output goes to `data/summaries_local/qwen3-8b/`:
+   ```bash
+   make summarize
+   ```
+
+- Local summaries go to `data/summaries_local/<model>/` so the Groq summaries in
+  `data/summaries/` are kept for comparison (and not skipped as already done).
+- To show local summaries in the app, set `SUMMARIES_DIR=data/summaries_local/qwen3-8b` in `.env`.
+- Context window is set per request (`OLLAMA_NUM_CTX`, default 16384); "thinking"
+  is turned off for reasoning models like qwen3, and any `<think>` text is stripped.
+- Runs one request at a time with no rate-limit waits. Expect ~20–30 tokens/s
+  on an M-series Mac with 16 GB RAM: the full set of bills takes a few hours, and progress is saved so it can resume.
+- Set `LLM_BACKEND=groq` (or remove the line) to go back to the cloud API.
 
 ## Commands
 

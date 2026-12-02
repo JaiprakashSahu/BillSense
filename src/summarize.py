@@ -4,13 +4,26 @@ import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dotenv import load_dotenv
 from tqdm import tqdm
-from src.llm import get_client, MODEL
+from src.llm import get_client, MODEL, IS_LOCAL, BACKEND
 
 load_dotenv()
 
 # Max concurrent requests — Groq free tier allows 30 RPM,
-# so 5 concurrent with ~1s each ≈ 25-30 RPM (safe margin)
-MAX_WORKERS = 5
+# so 5 concurrent with ~1s each ≈ 25-30 RPM (safe margin).
+# A local model on a laptop processes one request at a time, so parallel
+# requests only queue up — use 1 worker.
+MAX_WORKERS = 1 if IS_LOCAL else 5
+
+# Combined section summaries above this many words get condensed before the
+# final bill summary. Groq free tier: 7K input tokens/min (~5K words) → 3000.
+# Local (Ollama, num_ctx=16384): ~6000 words in + 4096 tokens out still fits.
+CONDENSE_WORD_LIMIT = 6000 if IS_LOCAL else 3000
+
+
+def _pause(seconds):
+    """Rate-limit pause — only needed for the cloud API."""
+    if not IS_LOCAL:
+        time.sleep(seconds)
 
 SECTION_PROMPT = """You are a legal analyst specializing in Indian legislation.
 Summarize this section of an Indian bill in plain language.
@@ -89,11 +102,8 @@ def summarize_bill(section_summaries: list[str], bill_name: str) -> str:
     word_count = len(combined.split())
     client = get_client()
 
-    # Groq free tier: 7K input tokens/min (~5K words).
-    # Condense in small batches of 3 sections to stay under limit.
-    import time
-
-    if word_count > 3000:
+    # Condense in small batches of 3 sections to stay under the input limit.
+    if word_count > CONDENSE_WORD_LIMIT:
         print(f"    Condensing {word_count} words in small batches...")
         batch_size = 3
         condensed_parts = []
@@ -107,7 +117,7 @@ def summarize_bill(section_summaries: list[str], bill_name: str) -> str:
                 condensed_parts.append(batch_text)
                 continue
 
-            time.sleep(3)
+            _pause(3)
             response = client.chat(
                 messages=[{
                     "role": "user",
@@ -121,15 +131,15 @@ def summarize_bill(section_summaries: list[str], bill_name: str) -> str:
         combined = "\n\n---\n\n".join(condensed_parts)
         print(f"    Condensed to {len(combined.split())} words")
 
-        # Keep condensing until under 3000 words
+        # Keep condensing until under the limit
         pass_num = 2
-        while len(combined.split()) > 3000:
+        while len(combined.split()) > CONDENSE_WORD_LIMIT:
             print(f"    Condensing pass {pass_num} ({len(combined.split())} words)...")
             parts2 = combined.split("\n\n---\n\n")
             condensed2 = []
             for i in range(0, len(parts2), 5):
                 batch = "\n\n".join(parts2[i:i + 5])
-                time.sleep(3)
+                _pause(3)
                 response = client.chat(
                     messages=[{
                         "role": "user",
@@ -144,11 +154,12 @@ def summarize_bill(section_summaries: list[str], bill_name: str) -> str:
             if pass_num > 5:
                 # Safety: truncate if still too large after 5 passes
                 words = combined.split()
-                combined = " ".join(words[:2500])
-                print(f"    Truncated to 2500 words")
+                limit = CONDENSE_WORD_LIMIT - 500
+                combined = " ".join(words[:limit])
+                print(f"    Truncated to {limit} words")
                 break
 
-    time.sleep(3)
+    _pause(3)
     response = client.chat(
         messages=[{
             "role": "user",
@@ -182,6 +193,7 @@ def summarize_all_bills(chunks_dir: str, summaries_dir: str, rate_delay: float =
     - Resumable progress saving
     """
     os.makedirs(summaries_dir, exist_ok=True)
+    print(f"  Backend: {BACKEND} | Model: {MODEL} | Output: {summaries_dir}")
 
     for fname in sorted(os.listdir(chunks_dir)):
         if not fname.endswith('_chunks.json'):
@@ -229,7 +241,7 @@ def summarize_all_bills(chunks_dir: str, summaries_dir: str, rate_delay: float =
                     for idx, chunk in batch:
                         future = executor.submit(_worker_summarize, idx, chunk)
                         futures[future] = idx
-                        time.sleep(rate_delay)  # Small stagger to avoid burst
+                        _pause(rate_delay)  # Small stagger to avoid burst
 
                     for future in as_completed(futures):
                         idx, result, error = future.result()
@@ -237,7 +249,7 @@ def summarize_all_bills(chunks_dir: str, summaries_dir: str, rate_delay: float =
                         if error:
                             print(f"\n    Error on chunk {idx}: {error}")
                             # Retry once after delay
-                            time.sleep(10)
+                            time.sleep(10 if not IS_LOCAL else 2)
                             try:
                                 _, result, error2 = _worker_summarize(idx, chunks[idx])
                                 if error2:

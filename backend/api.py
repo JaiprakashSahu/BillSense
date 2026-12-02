@@ -25,7 +25,13 @@ app.add_middleware(
 )
 
 BASE_DIR = os.path.join(os.path.dirname(__file__), "..")
-SUMMARIES_DIR = os.path.join(BASE_DIR, "data", "summaries")
+# Which summaries to serve. Set SUMMARIES_DIR in .env to show e.g. local-model
+# output (data/summaries_local/qwen3-8b). Relative paths are from project root.
+_summaries_override = os.getenv("SUMMARIES_DIR", "").strip()
+SUMMARIES_DIR = (
+    os.path.join(BASE_DIR, _summaries_override) if _summaries_override
+    else os.path.join(BASE_DIR, "data", "summaries")
+)
 CHUNKS_DIR = os.path.join(BASE_DIR, "data", "chunks")
 CHROMA_DIR = os.path.join(BASE_DIR, "chroma_db")
 

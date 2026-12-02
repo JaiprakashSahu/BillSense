@@ -1,4 +1,5 @@
 groq
+httpx
 chromadb
 qdrant-client
 pymupdf
