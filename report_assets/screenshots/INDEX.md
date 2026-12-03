@@ -83,7 +83,7 @@ All images come from the **real running project** on 2026-12-03 (MacBook Air, Ap
 - **Proves:**
   - Retrieved sections are shown to the user for checking.
   - Merged chunks span several sections (`merge_small_chunks`, `src/chunking.py`).
-- **Bug visible:** the badge reads **"0.5%"** for a similarity of 0.4989. The code computes `(1 - distance).toFixed(1)%` (`SourcesSection.tsx`), so it should say about 50%.
+- **Bug visible:** the badge reads **"0.5%"** for a similarity of 0.4989. The code computes `(1 - distance).toFixed(1)%` (`SourcesSection.tsx`), so it should say about 50%. **Fixed on 2026-12-03** (now `Math.round((1 - distance) * 100)%`); this screenshot shows the old behaviour.
 - **Steps:** same query; element screenshot of the Sources card.
 - **Caption:** *Fig. X. Retrieved source sections with relevance scores (note: display shows similarity as a fraction followed by "%").*
 

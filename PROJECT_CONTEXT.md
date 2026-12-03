@@ -559,7 +559,7 @@ All screenshots were captured from the real running project on 2026-12-03. Full 
    - It is slow (about 37 s per section, so a full run takes hours) (Section 14).
    - An 8B model may summarize less well than the 27B cloud model [INFERRED; not measured].
    - It cannot serve a hosted deployment that is not on the same machine [INFERRED].
-8. **Relevance badge bug (confirmed in the running app):** `SourcesSection.tsx` shows `(1 - distance).toFixed(1)%`. A similarity of 0.4989 displays as "0.5%" instead of about "50%" (screenshot 07).
+8. **Relevance badge bug (confirmed in the running app):** `SourcesSection.tsx` shows `(1 - distance).toFixed(1)%`. A similarity of 0.4989 displays as "0.5%" instead of about "50%" (screenshot 07). **Fixed on 2026-12-03:** now `Math.round((1 - distance) * 100)%`, so the badge reads e.g. "36%". Screenshot 07 was taken before the fix.
 9. **Legacy Streamlit app is broken [INFERRED from code]:**
    - `app/streamlit_app.py` reads `src['section_id']`, which retrieval no longer returns.
    - It also looks for summary files whose names contain spaces, which don't exist, and lists "Digital Personal Data Protection Act 2023", which does not match a bill id.
@@ -587,7 +587,7 @@ All screenshots were captured from the real running project on 2026-12-03. Full 
 21. **Slow local inference:**
     - Q&A took 57–92 s with the local 8B model while a summarization job shared it (Section 14).
     - Local summarization takes about 37 s per section.
-22. **Outdated UI text:** the sidebar footer says "Powered by Groq + ChromaDB" (screenshot 01), but the default vector DB is Qdrant and the LLM can be local Ollama.
+22. **Outdated UI text:** the sidebar footer says "Powered by Groq + ChromaDB" (screenshot 01), but the default vector DB is Qdrant and the LLM can be local Ollama. **Fixed on 2026-12-03:** now "Powered by Groq / Ollama + Qdrant". Screenshot 01 was taken before the fix.
 
 ## 17. Future scope
 

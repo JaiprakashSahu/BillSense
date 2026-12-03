@@ -372,7 +372,7 @@ export default function Home() {
             GitHub
           </a>
           <span className="mx-1.5">·</span>
-          Powered by Groq + ChromaDB
+          Powered by Groq / Ollama + Qdrant
         </div>
       </aside>
 

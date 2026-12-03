@@ -77,7 +77,7 @@ export function SourcesSection({ sources, isVisible }: SourcesSectionProps) {
                           : "bg-gray-100 text-gray-600"
                       }`}
                     >
-                      {(1 - source.distance).toFixed(1)}%
+                      {Math.round((1 - source.distance) * 100)}%
                     </span>
                   </td>
                 </tr>
