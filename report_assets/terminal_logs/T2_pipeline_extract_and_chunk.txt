@@ -1,0 +1,84 @@
+# Stages 1-2 of the pipeline (same functions as 'make extract' + 'make chunk'),
+# writing to a scratch folder ($OUT) so the tracked data/ files are not overwritten.
+$ python3 -c "from src.ingestion import extract_all_pdfs; from src.chunking import chunk_all_bills; extract_all_pdfs(\"data/raw_pdfs\", \"$OUT/extracted\"); chunk_all_bills(\"$OUT/extracted\", \"$OUT/chunks\")"
+  Extracting: Banking_Regulation_Amendment_Bill_2020.pdf
+    → 16 pages, 35530 chars
+  Extracting: Bharatiya_Nyaya_Sanhita_2023.pdf
+    → 145 pages, 489695 chars
+  Extracting: Bharatiya_Vayuyan_Vidheyak_2024.pdf
+    → 26 pages, 77893 chars
+  Extracting: Competition_Amendment_Bill_2022.pdf
+    → 41 pages, 119846 chars
+  Extracting: Delimitation_Bill_2026.pdf
+    → 10 pages, 24073 chars
+  Extracting: Digital_Personal_Data_Protection_Bill_2023.pdf
+    → 33 pages, 82551 chars
+  Extracting: Energy_Conservation_Amendment_Bill_2022.pdf
+    → 15 pages, 33630 chars
+  Extracting: Farmers_Produce_Trade_and_Commerce_Bill_2020.pdf
+    → 13 pages, 27851 chars
+  Extracting: General_Insurance_Business_Amendment_Bill_2021.pdf
+    → 6 pages, 9737 chars
+  Extracting: Income_Tax_Bill_2025.pdf
+    → 624 pages, 1833059 chars
+  Extracting: Insurance_Laws_Amendment_Bill_2025.pdf
+    → 66 pages, 197705 chars
+  Extracting: MMDR_Amendment_Bill_2026.pdf
+    → 9 pages, 10933 chars
+  Extracting: Personal_Data_Protection_Bill_2019.pdf
+    → 57 pages, 157923 chars
+  Extracting: Telecommunications_Bill_2023.pdf
+    → 46 pages, 118605 chars
+  Extracting: Tribunals_Reforms_Bill_2021.pdf
+    → 72 pages, 219572 chars
+  Extracting: Waqf_Amendment_Bill_2024.pdf
+    → 40 pages, 105720 chars
+  Chunking: Banking_Regulation_Amendment_Bill_2020
+    Raw: 21 → Filtered: 18 → Merged: 7
+    → 7 chunks (avg 860 words/chunk)
+  Chunking: Bharatiya_Nyaya_Sanhita_2023
+    Raw: 679 → Filtered: 384 → Merged: 90
+    → 90 chunks (avg 918 words/chunk)
+  Chunking: Bharatiya_Vayuyan_Vidheyak_2024
+    Raw: 86 → Filtered: 38 → Merged: 12
+    → 12 chunks (avg 946 words/chunk)
+  Chunking: Competition_Amendment_Bill_2022
+    Raw: 102 → Filtered: 88 → Merged: 25
+    → 25 chunks (avg 793 words/chunk)
+  Chunking: Delimitation_Bill_2026
+    Raw: 13 → Filtered: 13 → Merged: 4
+    → 4 chunks (avg 904 words/chunk)
+  Chunking: Digital_Personal_Data_Protection_Bill_2023
+    Raw: 87 → Filtered: 34 → Merged: 13
+    → 13 chunks (avg 1033 words/chunk)
+  Chunking: Energy_Conservation_Amendment_Bill_2022
+    Raw: 37 → Filtered: 34 → Merged: 9
+    → 9 chunks (avg 609 words/chunk)
+  Chunking: Farmers_Produce_Trade_and_Commerce_Bill_2020
+    Raw: 25 → Filtered: 22 → Merged: 7
+    → 7 chunks (avg 620 words/chunk)
+  Chunking: General_Insurance_Business_Amendment_Bill_2021
+    Raw: 17 → Filtered: 14 → Merged: 3
+    → 3 chunks (avg 516 words/chunk)
+  Chunking: Income_Tax_Bill_2025
+    Raw: 1522 → Filtered: 947 → Merged: 256
+    → 256 chunks (avg 1105 words/chunk)
+  Chunking: Insurance_Laws_Amendment_Bill_2025
+    Raw: 180 → Filtered: 144 → Merged: 32
+    → 32 chunks (avg 964 words/chunk)
+  Chunking: MMDR_Amendment_Bill_2026
+    Raw: 16 → Filtered: 15 → Merged: 3
+    → 3 chunks (avg 541 words/chunk)
+  Chunking: Personal_Data_Protection_Bill_2019
+    Raw: 195 → Filtered: 81 → Merged: 25
+    → 25 chunks (avg 996 words/chunk)
+  Chunking: Telecommunications_Bill_2023
+    Raw: 171 → Filtered: 80 → Merged: 22
+    → 22 chunks (avg 807 words/chunk)
+  Chunking: Tribunals_Reforms_Bill_2021
+    Raw: 302 → Filtered: 187 → Merged: 41
+    → 41 chunks (avg 853 words/chunk)
+  Chunking: Waqf_Amendment_Bill_2024
+    Raw: 95 → Filtered: 70 → Merged: 20
+    → 20 chunks (avg 863 words/chunk)
+(wall time: 6 s)

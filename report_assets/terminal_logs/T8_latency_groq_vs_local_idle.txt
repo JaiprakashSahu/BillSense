@@ -1,0 +1,29 @@
+# Re-run of the latency test after the 16-bill summarization job finished: the local model was idle (no other job on Ollama).
+# Same 3 questions, same retrieval (local Chroma), same RAG_PROMPT, max_tokens=2048. Local model was cold-loaded for the first question.
+$ python3 latency_compare.py
+Groq model: qwen/qwen3.8-27b (cloud API)   Local model: qwen3:8b (Ollama on Apple M4, 16 GB)
+NOTE: local model idle (no other job running) during this test.
+
+    Loading embedding model (first time only)...
+Q: What are the penalties for data breaches?  [Digital_Personal_Data_Protection_Bill_2023, top-k=5]  retrieval 5.40s, prompt 1173 words
+   Groq API : first word 1.23s | total 2.81s | 755 tokens out, 516 words
+   Local    : first word 14.83s | total 45.35s | 562 tokens out, 378 words
+              Ollama compute only: prompt 1797 tok in 10.98s + generation 30.53s (18.4 tok/s) = 41.51s
+
+Q: What is the punishment for murder?  [Bharatiya_Nyaya_Sanhita_2023, top-k=3]  retrieval 0.29s, prompt 775 words
+   Groq API : first word 0.82s | total 2.06s | 562 tokens out, 327 words
+   Local    : first word 6.04s | total 29.20s | 440 tokens out, 298 words
+              Ollama compute only: prompt 1030 tok in 5.94s + generation 23.15s (19.0 tok/s) = 29.09s
+
+Q: What is the punishment for murder?  [Telecommunications_Bill_2023, top-k=3]  retrieval 0.18s, prompt 773 words
+   Groq API : first word 0.64s | total 1.37s | 331 tokens out, 201 words
+   Local    : first word 7.27s | total 15.60s | 160 tokens out, 110 words
+              Ollama compute only: prompt 1195 tok in 7.20s + generation 8.33s (19.2 tok/s) = 15.53s
+
+SUMMARY (seconds)
+Question                                             Groq total  Local total  Local compute-only
+What are the penalties for data breaches? (Digital)        2.81        45.35               41.51
+What is the punishment for murder? (Bharatiya)             2.06        29.20               29.09
+What is the punishment for murder? (Telecommunicatio       1.37        15.60               15.53
+Average                                                    2.08        30.05               28.71
+Local generation speed: 18.9 tokens/s (avg)

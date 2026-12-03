@@ -1,0 +1,24 @@
+# Stage 4 (summarization) on one bill with the local LLM (LLM_BACKEND=ollama, qwen3:8b), output to a scratch folder.
+# Ran while the full 16-bill local summarization job was also using the same Ollama server.
+$ python3 -c "from src.summarize import summarize_all_bills; summarize_all_bills(\"$DEMO/chunks\", \"$DEMO/out\", rate_delay=4.0)"
+  Backend: ollama | Model: qwen3:8b | Output: /private/tmp/claude-501/-Users-jaiprakashsahu-Desktop-minor-7th-sem/5a8d602a-3d65-47ed-9b4a-2806f6ad9915/scratchpad/sum_demo/out
+
+  Summarizing: General_Insurance_Business_Amendment_Bill_2021 (3 chunks, 1 workers)
+
+    Sections:   0%|          | 0/3 [00:00<?, ?it/s]
+    Sections:  33%|███▎      | 1/3 [01:00<02:01, 60.80s/it]
+    Sections:  67%|██████▋   | 2/3 [02:16<01:09, 69.58s/it]
+    Sections: 100%|██████████| 3/3 [03:21<00:00, 67.30s/it]
+    Sections: 100%|██████████| 3/3 [03:21<00:00, 67.04s/it]
+    LLM backend: Ollama (qwen3:8b) at http://localhost:11434, num_ctx=16384
+    Generating bill-level summary...
+    → Saved: /private/tmp/claude-501/-Users-jaiprakashsahu-Desktop-minor-7th-sem/5a8d602a-3d65-47ed-9b4a-2806f6ad9915/scratchpad/sum_demo/out/General_Insurance_Business_Amendment_Bill_2021.md
+(wall time: 324 s)
+
+$ wc -w $DEMO/out/General_Insurance_Business_Amendment_Bill_2021.md
+     779
+$ head -c 900 $DEMO/out/General_Insurance_Business_Amendment_Bill_2021.md
+# Summary: General Insurance Business Amendment Bill 2021
+
+**Executive Summary**  
+The General Insurance Business Amendment Bill 2021 is a major update to the General Insurance Business (Nationalisation) Act, 1972. Its main goal is to modernize the regulation of the insurance sector in India by aligning it with current laws and promoting greater private participation. The bill makes several important changes, including updating outdated references to the Companies Act, allowing for the transfer of control from the government to private insurers, and introducing new rules for governance and liability. These changes are intended to make the insurance industry more competitive, efficient, and aligned with modern economic needs. The bill also ensures that the General Insurance Corporation of India (GIC) continues to play a key role in overseeing and managing the general insurance business in

@@ -107,7 +107,7 @@ GROQ_API_KEY_3=optional_third_key
 
 # Shared Qdrant Cloud — SAME credentials for both developers
 # Ask Jaiprakash for these values (they are shared)
-QDRANT_URL=https://a35665e3-7ae8-4499-90cb-43539130e76b.sa-east-1-0.aws.cloud.qdrant.io
+QDRANT_URL=https://e7d75362-403e-49c6-b2bb-d7bfced74943.ap-northeast-2-0.aws.cloud.qdrant.io
 QDRANT_API_KEY=<ask Jaiprakash for this key>
 ```
 
@@ -243,7 +243,7 @@ Both developers push embeddings to the same Qdrant Cloud instance. This means:
 - The frontend Q&A reads from Qdrant, so both developers see all bills
 - No need to sync local databases
 
-**Current state:** 16 bills, 569 vectors across 8 years (2019–2026)
+**Current state:** 17 bills, 574 vectors across 8 years (2019–2026). New cluster (AWS Seoul) created 2026-12-03; the old São Paulo cluster no longer exists.
 
 If you need to re-embed everything:
 ```bash

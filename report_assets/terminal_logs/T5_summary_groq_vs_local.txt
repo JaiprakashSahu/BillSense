@@ -1,0 +1,38 @@
+$ wc -w data/summaries/Banking_Regulation_Amendment_Bill_2020.md data/summaries_local/qwen3-8b/Banking_Regulation_Amendment_Bill_2020.md
+    1345 data/summaries/Banking_Regulation_Amendment_Bill_2020.md
+     865 data/summaries_local/qwen3-8b/Banking_Regulation_Amendment_Bill_2020.md
+    2210 total
+
+$ grep -E '^(#|\*\*[0-9A-Z])' data/summaries/Banking_Regulation_Amendment_Bill_2020.md   # headings, cloud model (qwen/qwen3.8-27b via Groq)
+# Summary: Banking Regulation Amendment Bill 2020
+### Executive Summary
+### Key Provisions
+### Rights & Obligations
+**Rights of Entities:**
+**Obligations of Entities:**
+### Penalties & Enforcement
+### Notable Exceptions or Limitations
+### Key Definitions
+
+$ grep -E '^(#|\*\*[0-9A-Z])' data/summaries_local/qwen3-8b/Banking_Regulation_Amendment_Bill_2020.md   # headings, local model (qwen3:8b via Ollama)
+# Summary: Banking Regulation Amendment Bill 2020
+**Executive Summary**  
+**Key Provisions**  
+**Rights & Obligations**  
+**Penalties & Enforcement**  
+**Notable Exceptions or Limitations**  
+**Key Definitions**  
+
+$ sed -n 1,12p data/summaries_local/qwen3-8b/Banking_Regulation_Amendment_Bill_2020.md
+# Summary: Banking Regulation Amendment Bill 2020
+
+**Executive Summary**  
+The Banking Regulation Amendment Bill 2020 is a major update to the Banking Regulation Act, 1949, aimed at improving the regulation of co-operative banks and rural credit societies in India. The bill seeks to clarify the scope of the Act, empower the Reserve Bank of India (RBI) to manage financial stress in co-operative banks, and protect depositors and the broader financial system. It introduces new rules on how co-operative banks can operate, including restrictions on certain types of loans, audit requirements, and the powers of the RBI to suspend operations or restructure failing banks. The bill also updates the definitions of key terms and ensures that co-operative banks are regulated in a way that aligns with the broader banking sector. This legislation is important because it helps maintain financial stability, ensures transparency, and protects the interests of depositors and the public.
+
+**Key Provisions**  
+- The Act is amended to exclude certain co-operative societies from its scope if they do not use the words "bank," "banker," or "banking" in their name or business.  
+- The term "reconstruction" replaces "reconstitution" in section 45, and the scope of what constitutes a loan or investment is expanded.  
+- The RBI is given more power to suspend operations of a banking company during a financial crisis and to prepare restructuring or amalgamation schemes without a moratorium.  
+- Co-operative banks can issue equity shares, preference shares, and debentures under RBI supervision.  
+- The RBI can exempt co-operative banks from certain provisions of the Act in specific cases.  
+- Co-operative banks are required to submit monthly returns to the RBI detailing all unsecured loans and advances to companies where directors are involved.  

@@ -1,0 +1,55 @@
+$ curl -s http://localhost:8000/api/health
+{"status":"ok","service":"BillSense"}
+
+$ curl -s http://localhost:8000/api/bills | python3 -m json.tool | head -40
+{
+    "bills": [
+        {
+            "id": "Banking_Regulation_Amendment_Bill_2020",
+            "name": "Banking Regulation Amendment Bill 2020",
+            "year": "2020",
+            "has_summary": true
+        },
+        {
+            "id": "Bharatiya_Nyaya_Sanhita_2023",
+            "name": "Bharatiya Nyaya Sanhita 2023",
+            "year": "2023",
+            "has_summary": true
+        },
+        {
+            "id": "Bharatiya_Vayuyan_Vidheyak_2024",
+            "name": "Bharatiya Vayuyan Vidheyak 2024",
+            "year": "2024",
+            "has_summary": true
+        },
+        {
+            "id": "Competition_Amendment_Bill_2022",
+            "name": "Competition Amendment Bill 2022",
+            "year": "2022",
+            "has_summary": true
+        },
+        {
+            "id": "Delimitation_Bill_2026",
+            "name": "Delimitation Bill 2026",
+            "year": "2026",
+            "has_summary": true
+        },
+        {
+            "id": "Digital_Personal_Data_Protection_Bill_2023",
+            "name": "Digital Personal Data Protection Bill 2023",
+            "year": "2023",
+            "has_summary": true
+        },
+        {
+            "id": "Energy_Conservation_Amendment_Bill_2022",
+...
+
+$ curl -s http://localhost:8000/api/bills | python3 -c "import sys,json; d=json.load(sys.stdin); print(len(d[\"bills\"]), \"bills;\", {y: len(b) for y,b in d[\"by_year\"].items()})"
+16 bills; {'2026': 2, '2025': 2, '2024': 2, '2023': 3, '2022': 2, '2021': 2, '2020': 2, '2019': 1}
+
+$ curl -s http://localhost:8000/api/bills/Telecommunications_Bill_2023/summary | head -c 700
+{"bill_id":"Telecommunications_Bill_2023","summary":"# Summary: Telecommunications Bill 2023\n\n### 1. Executive Summary\n\nThe Telecommunications Bill, 2023, serves as a comprehensive modernization of India’s telecom laws, replacing legacy legislation from the 19th and early 20th centuries (specifically the Indian Telegraph Acts of 1885, 1933, and 1950). This Bill creates a unified legal framework that governs all aspects of telecommunications, including how networks are built, how spectrum frequencies are assigned, and how communications are secured. By consolidating these rules, the law aims to streamline business operations for telecom providers while ensuring that the sector remains s
+
+$ curl -s -w "\nHTTP %{http_code}\n" http://localhost:8000/api/bills/Unknown_Bill_1999/summary
+{"detail":"Summary not found for this bill"}
+HTTP 404

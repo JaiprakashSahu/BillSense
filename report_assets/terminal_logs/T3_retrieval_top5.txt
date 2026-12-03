@@ -1,0 +1,22 @@
+# Retrieval only (no LLM): embeds the query with all-MiniLM-L6-v2 and searches the bill's vector collection.
+# Vector store: local Chroma (./chroma_db, 16 collections / 569 vectors) because the Qdrant Cloud cluster was unreachable.
+$ python3 retrieval_demo.py    # calls src.retrieve.retrieve_relevant_chunks(query, bill, top_k=5)
+    Loading embedding model (first time only)...
+
+Bill:  Digital_Personal_Data_Protection_Bill_2023
+Query: What are the penalties for data breaches?
+Top-5 retrieved chunks (6.84s):
+  1. chunk   8  distance=0.5011  similarity=0.4989  | 33. CHAPTER VIII | 34. All sums realised by way of penalties imposed b
+  2. chunk  12  distance=0.5868  similarity=0.4132  | 2. The matters in respect of which rules may be made under the aforesa
+  3. chunk  11  distance=0.6009  similarity=0.3991  | 8. Breach in observing the obligation to give the Board or | 10. Breac
+  4. chunk   1  distance=0.6036  similarity=0.3964  | 3. Subject to the provisions of this Act, it shall— | CHAPTER II OBLIG
+  5. chunk   4  distance=0.6128  similarity=0.3872  | 15. A Data Principal shall perform the following duties, namely:— | CH
+
+Bill:  Bharatiya_Nyaya_Sanhita_2023
+Query: What is the punishment for murder?
+Top-5 retrieved chunks (0.17s):
+  1. chunk  30  distance=0.3944  similarity=0.6056  | 102. If a person, by doing anything which he intends or knows to be li
+  2. chunk  31  distance=0.4611  similarity=0.5389  | 110. Whoever does any act with such intention or knowledge and under s
+  3. chunk  59  distance=0.4785  similarity=0.5215  | 250. Whoever accepts or attempts to obtain, or agrees to accept, any g
+  4. chunk  29  distance=0.4843  similarity=0.5157  | 101. Except in the cases hereinafter excepted, culpable homicide is mu
+  5. chunk  26  distance=0.5003  similarity=0.4997  | 89. Whoever commits the offence under section 88 without the consent o
